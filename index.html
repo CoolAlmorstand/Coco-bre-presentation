@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coco Brew | Coconut cold brew, delivered every morning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coffee: #3e2a20;
+    --bean: #6b4533;
+    --husk: #7a4e32;
+    --coconut: #f4f6f0;
+    --coconut-deep: #e2e8dc;
+    --palm: #1f5a43;
+    --palm-deep: #17392c;
+    --amber: #f0a94b;
+    --amber-deep: #d98d2b;
+    --ink: #1d1a17;
+    --muted: #55504a;
+    --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--coconut);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--amber-deep); outline-offset: 3px; border-radius: 6px; }
+
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-block;
+    padding: 14px 26px;
+    border-radius: 999px;
+    background: var(--amber);
+    color: #2a1a12;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+    font-family: var(--body);
+  }
+  .btn:hover { background: #f5b862; }
+  .btn.small { padding: 9px 18px; font-size: 0.95rem; }
+
+  /* ---------- header ---------- */
+  header.top { padding: 20px 0; }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .wordmark {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    color: var(--coffee);
+  }
+  .wordmark svg { width: 34px; height: 34px; }
+  nav.links { display: flex; align-items: center; gap: 26px; }
+  nav.links a:not(.btn) { text-decoration: none; font-weight: 500; color: var(--muted); }
+  nav.links a:not(.btn):hover { color: var(--coffee); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 30px 0 90px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 60px; align-items: center; }
+  .hero h1 { font-size: clamp(2.7rem, 6vw, 4.7rem); font-weight: 800; color: var(--coffee); }
+  .hero .lede { margin-top: 22px; font-size: 1.2rem; max-width: 32em; color: var(--muted); }
+  .hero .cta-row { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+  .hero .cta-row a.text { font-weight: 500; }
+
+  .hero-art {
+    position: relative;
+    height: 480px;
+    border-radius: 28px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, #2f7a5c 0, var(--palm) 55%, #174a37 100%);
+  }
+  .hero-art .bottle-big { position: absolute; left: 50%; bottom: 36px; height: 400px; width: 185px; transform: translateX(-50%); }
+  .hero-art .coconut-half { position: absolute; left: 6%; bottom: 28px; width: 150px; height: 150px; transform: rotate(-14deg); }
+  .hero-art .bean { position: absolute; width: 26px; height: 34px; }
+
+  /* ---------- gallery ---------- */
+  .gallery-section { padding: 10px 0 90px; }
+  .gallery-section h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); color: var(--coffee); max-width: 16em; }
+  .gallery-section .sub { margin-top: 12px; color: var(--muted); max-width: 34em; }
+  .gallery {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 18px;
+  }
+  .slot { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .slot.big { grid-row: span 2; }
+  .slot .frame {
+    position: relative;
+    flex: 1;
+    min-height: 200px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: repeating-linear-gradient(135deg, #e9eee4 0 14px, #e0e7da 14px 28px);
+  }
+  .slot.big .frame { min-height: 420px; }
+  .slot .ph {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    color: var(--muted); text-align: center; padding: 12px;
+  }
+  .slot .ph svg { width: 34px; height: 34px; opacity: 0.6; }
+  .slot .ph small { font-size: 0.8rem; opacity: 0.85; }
+  .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+  .slot figcaption { font-weight: 500; color: var(--coffee); }
+
+  .flavors { margin: 36px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .flavors li { padding-left: 16px; border-left: 4px solid var(--amber); }
+  .flavors b { font-family: var(--display); font-size: 1.2rem; }
+  .flavors span { display: block; color: var(--muted); }
+
+  /* ---------- milk substitute ---------- */
+  .milk { background: #fff; padding: 90px 0; }
+  .milk .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .milk h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--coffee); }
+  .milk .intro { margin-top: 18px; color: var(--muted); max-width: 30em; }
+  .milk .points { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+  .milk .points li { padding-left: 16px; border-left: 4px solid var(--palm); }
+  .milk .points b { font-family: var(--display); font-size: 1.15rem; display: block; }
+  .milk .points span { color: var(--muted); }
+  .milk .note { margin-top: 22px; font-size: 0.92rem; color: var(--muted); }
+
+  .glass { display: grid; grid-template-rows: repeat(3, auto); }
+  .glass .layer { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: center; }
+  .glass .band { align-self: stretch; min-height: 108px; }
+  .glass .layer:nth-child(1) .band { background: #f6f4ec; border: 2px solid var(--coconut-deep); border-radius: 18px 18px 0 0; }
+  .glass .layer:nth-child(2) .band { background: #c99f6e; }
+  .glass .layer:nth-child(3) .band { background: var(--coffee); border-radius: 0 0 40px 40px; }
+  .glass h3 { font-size: 1.25rem; }
+  .glass p { color: var(--muted); margin-top: 4px; }
+  .glass .layer > div:last-child { padding: 12px 0; }
+
+  /* ---------- delivery (last section) ---------- */
+  .delivery { background: var(--palm-deep); color: var(--coconut); padding: 90px 0; }
+  .delivery h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 15em; }
+  .delivery .sub { margin-top: 16px; color: #bcd3c7; max-width: 36em; }
+  .delivery .layout { margin-top: 48px; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: start; }
+
+  .sky {
+    position: relative;
+    height: 380px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: linear-gradient(#0f1530, #2a3a6b);
+  }
+  .sky .star { position: absolute; width: 3px; height: 3px; background: #fff; border-radius: 50%; }
+  .sky .sun {
+    position: absolute; left: 58%;
+    width: 84px; height: 84px; border-radius: 50%;
+    background: #ffd88a; box-shadow: 0 0 60px 20px rgba(255, 216, 138, 0.55);
+    bottom: -10%;
+  }
+  .sky .door-post { position: absolute; top: 0; bottom: 60px; width: 12%; background: #5b3f2f; z-index: 3; }
+  .sky .door-post.left { left: 0; }
+  .sky .door-post.right { right: 0; }
+  .sky .door-top { position: absolute; left: 0; right: 0; top: 0; height: 28px; background: #46301f; z-index: 3; }
+  .sky .step {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 60px;
+    background: linear-gradient(#6d4b38, #46301f); z-index: 4;
+  }
+  .sky .bottle-door { position: absolute; left: 50%; bottom: 48px; height: 240px; width: 111px; transform: translateX(-50%); z-index: 5; }
+
+  .wake { margin-top: 16px; background: #fff; color: var(--ink); border-radius: 18px; padding: 20px 22px; }
+  .wake label { display: block; font-weight: 600; margin-bottom: 10px; }
+  .wake input[type=range] { width: 100%; accent-color: var(--amber-deep); height: 28px; }
+  .wake .ticks { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); }
+  .readout { margin-top: 14px; }
+  .readout strong { color: var(--coffee); }
+
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 127px; top: 10px; bottom: 10px; width: 2px; background: #2f6a52; }
+  .timeline li { display: grid; grid-template-columns: 110px 1fr; gap: 36px; padding: 16px 0; position: relative; }
+  .timeline li::before {
+    content: ""; position: absolute; left: 121px; top: 26px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--amber); border: 3px solid var(--palm-deep);
+  }
+  .timeline .when { font-family: var(--display); font-weight: 700; font-size: 1.05rem; color: var(--amber); text-align: right; padding-top: 2px; }
+  .timeline h3 { font-size: 1.25rem; }
+  .timeline p { color: #bcd3c7; margin-top: 4px; }
+
+  .order { margin-top: 26px; background: #fff; color: var(--ink); border-radius: 22px; padding: 26px; display: grid; gap: 14px; }
+  .order h3 { font-size: 1.4rem; color: var(--coffee); }
+  .order .price { color: var(--muted); margin-top: -8px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .field input, .field select {
+    width: 100%; padding: 12px 14px; border: 2px solid var(--coconut-deep); border-radius: 10px;
+    font: inherit; background: #fff; color: var(--ink);
+  }
+  .field input:focus, .field select:focus { border-color: var(--bean); outline: none; }
+  .order .btn { justify-self: start; }
+  .confirm { display: none; background: var(--palm-deep); color: var(--coconut); border-radius: 14px; padding: 16px 18px; }
+  .confirm.show { display: block; }
+
+  footer { padding: 30px 0 42px; color: var(--muted); font-size: 0.92rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .hero .wrap, .milk .wrap, .delivery .layout { grid-template-columns: 1fr; gap: 40px; }
+    nav.links a:not(.btn) { display: none; }
+    .hero-art { height: 420px; }
+    .hero-art .bottle-big { height: 340px; width: 157px; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+    .slot.big { grid-column: span 2; grid-row: auto; }
+    .slot.big .frame { min-height: 280px; }
+    .flavors { grid-template-columns: 1fr; }
+    .glass .layer { grid-template-columns: 90px 1fr; gap: 18px; }
+    .timeline::before { left: 7px; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; padding-left: 34px; }
+    .timeline li::before { left: 1px; top: 22px; }
+    .timeline .when { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- reusable drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bottle" viewBox="0 0 120 260">
+      <clipPath id="cocoBottleClip">
+        <path d="M50 54 C50 70 22 76 22 104 L22 236 Q22 250 36 250 L84 250 Q98 250 98 236 L98 104 C98 76 70 70 70 54 Z"/>
+      </clipPath>
+      <rect x="46" y="6" width="28" height="18" rx="4" fill="#3e2a20"/>
+      <rect x="50" y="24" width="20" height="32" fill="#dfe8e4" opacity="0.55"/>
+      <path d="M50 54 C50 70 22 76 22 104 L22 236 Q22 250 36 250 L84 250 Q98 250 98 236 L98 104 C98 76 70 70 70 54 Z" fill="#dfe8e4" opacity="0.35"/>
+      <g clip-path="url(#cocoBottleClip)">
+        <rect x="0" y="96" width="120" height="50" fill="#f6f4ec"/>
+        <rect x="0" y="146" width="120" height="30" fill="#c99f6e"/>
+        <rect x="0" y="176" width="120" height="80" fill="#3e2a20"/>
+        <rect x="30" y="118" width="60" height="100" rx="6" fill="#f4f6f0"/>
+        <text x="60" y="150" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-weight="800" font-size="15" fill="#3e2a20">coco</text>
+        <text x="60" y="166" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-weight="800" font-size="15" fill="#3e2a20">brew</text>
+        <text x="60" y="184" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="8" fill="#6b4533">coconut cold brew</text>
+        <circle cx="60" cy="203" r="4" fill="#1f5a43"/>
+      </g>
+      <path d="M50 54 C50 70 22 76 22 104 L22 236 Q22 250 36 250 L84 250 Q98 250 98 236 L98 104 C98 76 70 70 70 54 Z" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
+    </symbol>
+
+    <symbol id="coconut" viewBox="0 0 140 140">
+      <circle cx="70" cy="70" r="64" fill="#7a4e32"/>
+      <circle cx="70" cy="70" r="56" fill="#3e2a20"/>
+      <circle cx="70" cy="70" r="49" fill="#f7f8f2"/>
+      <circle cx="70" cy="70" r="27" fill="#e0e8dc"/>
+      <path d="M32 52 A42 42 0 0 1 60 30" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    </symbol>
+
+    <symbol id="bean" viewBox="0 0 26 34">
+      <ellipse cx="13" cy="17" rx="11" ry="15" fill="#3e2a20"/>
+      <path d="M13 3 C8 12 18 22 13 31" fill="none" stroke="#6b4533" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="#top" id="top">
+      <svg viewBox="0 0 140 140" aria-hidden="true"><use href="#coconut"/></svg>
+      Coco Brew
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#gallery">A closer look</a>
+      <a href="#milk">No lactose</a>
+      <a href="#delivery">Delivery</a>
+      <a class="btn small" href="#delivery">Order a bottle</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: the product -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Cold brew, made creamy with coconut.</h1>
+        <p class="lede">Coco Brew blends slow-steeped Philippine coffee with coconut milk and coconut sugar. It's smooth, lightly sweet, and made without dairy.</p>
+        <div class="cta-row">
+          <a class="btn" href="#delivery">Order a bottle</a>
+          <a class="text" href="#gallery">See what's inside</a>
+        </div>
+      </div>
+
+      <div class="hero-art" role="img" aria-label="A bottle of Coco Brew coconut cold brew next to half a coconut and coffee beans">
+        <svg class="coconut-half" viewBox="0 0 140 140" aria-hidden="true"><use href="#coconut"/></svg>
+        <svg class="bottle-big" viewBox="0 0 120 260" aria-hidden="true"><use href="#bottle" width="120" height="260"/></svg>
+        <svg class="bean" style="right: 12%; bottom: 70px; transform: rotate(28deg);" viewBox="0 0 26 34" aria-hidden="true"><use href="#bean"/></svg>
+        <svg class="bean" style="right: 22%; bottom: 36px; transform: rotate(-35deg);" viewBox="0 0 26 34" aria-hidden="true"><use href="#bean"/></svg>
+        <svg class="bean" style="right: 7%; bottom: 28px; transform: rotate(72deg);" viewBox="0 0 26 34" aria-hidden="true"><use href="#bean"/></svg>
+        <svg class="bean" style="left: 10%; top: 42px; transform: rotate(-20deg);" viewBox="0 0 26 34" aria-hidden="true"><use href="#bean"/></svg>
+        <svg class="bean" style="right: 14%; top: 60px; transform: rotate(48deg);" viewBox="0 0 26 34" aria-hidden="true"><use href="#bean"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY: image placeholders -->
+  <section class="gallery-section" id="gallery">
+    <div class="wrap">
+      <h2>A closer look at what's in the bottle</h2>
+      <p class="sub">Three ingredients, nothing complicated: coffee, coconut milk, coconut sugar.</p>
+
+      <div class="gallery">
+        <figure class="slot big">
+          <div class="frame">
+            <div class="ph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>
+              <span>Photo: the Coco Brew bottle</span>
+              <small>Save a photo as images/bottle.jpg</small>
+            </div>
+            <img src="src/assets/cup-2.jpg" alt="Coco Brew bottle" onerror="this.remove()">
+          </div>
+          <figcaption>The Cup</figcaption>
+        </figure>
+
+        <figure class="slot">
+          <div class="frame">
+            <div class="ph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>
+              <span>Photo: poured over ice</span>
+              <small>images/pour.jpg</small>
+            </div>
+            <img src="src/assets/bottle.png" alt="Coconut cold brew poured over ice" onerror="this.remove()">
+          </div>
+          <figcaption>Bottle</figcaption>
+        </figure>
+
+        <figure class="slot">
+          <div class="frame">
+            <div class="ph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>
+              <span>Photo: fresh coconut</span>
+              <small>images/coconut.jpg</small>
+            </div>
+            <img src="images/coconut.jpg" alt="Fresh coconut" onerror="this.remove()">
+          </div>
+          <figcaption>Fresh coconut</figcaption>
+        </figure>
+
+        <figure class="slot">
+          <div class="frame">
+            <div class="ph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>
+              <span>Photo: coffee beans</span>
+              <small>images/beans.jpg</small>
+            </div>
+            <img src="images/beans.jpg" alt="Coffee beans" onerror="this.remove()">
+          </div>
+          <figcaption>Philippine-grown coffee</figcaption>
+        </figure>
+
+        <figure class="slot">
+          <div class="frame">
+            <div class="ph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>
+              <span>Photo: bottle at a door</span>
+              <small>images/door.jpg</small>
+            </div>
+            <img src="src/assets/door.png" alt="Coco Brew bottle waiting at a front door" onerror="this.remove()">
+          </div>
+          <figcaption>Waiting at your door</figcaption>
+        </figure>
+      </div>
+
+      <ul class="flavors">
+        <li><b>Original</b><span>Cold brew, coconut milk, coconut sugar.</span></li>
+        <li><b>Cacao</b><span>The original with Philippine cacao stirred in.</span></li>
+        <li><b>Pandan</b><span>The original with pandan for a grassy, sweet finish.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MILK SUBSTITUTE -->
+  <section class="milk" id="milk">
+    <div class="wrap">
+      <div>
+        <h2>Creamy coffee without the lactose</h2>
+        <p class="intro">Many people can't digest lactose, the sugar in cow's milk, so most café drinks made with milk are off the table. Coco Brew uses coconut milk instead, so there's no lactose in the bottle.</p>
+        <ul class="points">
+          <li><b>A real milk substitute</b><span>Coconut milk comes from coconuts, not cows, and takes the place of the milk in an iced latte.</span></li>
+          <li><b>Still creamy</b><span>Coconut milk is naturally rich, so the drink has the body people expect from milk coffee.</span></li>
+          <li><b>Easy to drink</b><span>It tastes like a smooth iced coffee with a light coconut note, not like a dessert.</span></li>
+        </ul>
+        <p class="note">Contains coconut.</p>
+      </div>
+
+      <div class="glass" role="img" aria-label="Inside each bottle, top to bottom: coconut milk, coconut sugar, cold brew">
+        <div class="layer">
+          <div class="band"></div>
+          <div>
+            <h3>Coconut milk</h3>
+            <p>Takes the place of cow's milk. No lactose.</p>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="band"></div>
+          <div>
+            <h3>Coconut sugar</h3>
+            <p>Sweetens with a caramel note, with no syrupy taste.</p>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="band"></div>
+          <div>
+            <h3>Cold brew</h3>
+            <p>Philippine-grown coffee steeped slowly in cold water. Smooth, with little bitterness.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT MAKES US DIFFERENT: DELIVERY (last section) -->
+  <section class="delivery" id="delivery">
+    <div class="wrap">
+      <h2>What makes us different: we bring it to your door every morning</h2>
+      <p class="sub">Most bottled coffee is something you have to go and buy. Coco Brew is delivered, chilled, so it's waiting for you when you wake up.</p>
+
+      <div class="layout">
+        <div>
+          <div class="sky" id="sky" role="img" aria-label="A bottle of Coco Brew on a doorstep, with the morning sky changing as the wake-up time moves later">
+            <div class="sun" id="sun"></div>
+            <div class="door-top"></div>
+            <div class="door-post left"></div>
+            <div class="door-post right"></div>
+            <div class="step"></div>
+            <svg class="bottle-door" viewBox="0 0 120 260" aria-hidden="true"><use href="#bottle" width="120" height="260"/></svg>
+          </div>
+
+          <div class="wake">
+            <label for="wakeTime">What time do you wake up?</label>
+            <input type="range" id="wakeTime" min="270" max="540" step="15" value="375" aria-describedby="readout">
+            <div class="ticks"><span>4:30 AM</span><span>9:00 AM</span></div>
+            <p class="readout" id="readout" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div>
+          <ol class="timeline">
+            <li>
+              <div class="when">Night before</div>
+              <div>
+                <h3>You set your wake-up time</h3>
+                <p>Choose it once. You can change tomorrow's time until 9 PM.</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">5 to 8 AM</div>
+              <div>
+                <h3>We deliver</h3>
+                <p>A rider leaves a chilled bottle in a cold bag at your door, timed to arrive just before you wake.</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">You wake up</div>
+              <div>
+                <h3>Open the door and drink</h3>
+                <p>Shake, open, drink. No kettle, no queue, no trip to the store.</p>
+              </div>
+            </li>
+          </ol>
+
+          <form class="order" id="orderForm" novalidate>
+            <h3>Order your first bottle</h3>
+            <p class="price">₱65 per bottle, delivered. Free delivery when 5 or more people at your address order.</p>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="place">Where do we deliver?</label>
+              <select id="place" name="place">
+                <option>Dorm</option>
+                <option>Boarding house</option>
+                <option>Office</option>
+                <option>Home</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="flavor">Flavor</label>
+              <select id="flavor" name="flavor">
+                <option>Original</option>
+                <option>Cacao</option>
+                <option>Pandan</option>
+              </select>
+            </div>
+            <button type="submit" class="btn">Order my first bottle</button>
+            <div class="confirm" id="confirm" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Coco Brew is a class project: a coconut cold brew delivery concept.</span>
+    <span>Prices and details are sample figures. Nothing on this page is sent anywhere.</span>
+  </div>
+</footer>
+
+<script>
+  // ---------- elements ----------
+  var skyElement = document.getElementById('sky');
+  var sunElement = document.getElementById('sun');
+  var wakeSlider = document.getElementById('wakeTime');
+  var readoutElement = document.getElementById('readout');
+
+  // The slider value is "minutes after midnight".
+  // Worked example: 6:15 AM is 6 * 60 + 15 = 375 minutes.
+  var EARLIEST_WAKE_MINUTES = 270;   // 4:30 AM
+  var LATEST_WAKE_MINUTES = 540;     // 9:00 AM
+  var ARRIVE_BEFORE_WAKE_MINUTES = 15; // the bottle arrives 15 minutes before you wake up
+
+  // Sky colours at the start (night), middle (dawn) and end (full morning) of the slider.
+  // "position" is how far along the slider the colour applies: 0 = start, 1 = end.
+  var skyColourStops = [
+    { position: 0,   topColour: '#0f1530', bottomColour: '#2a3a6b' },
+    { position: 0.5, topColour: '#3b4a82', bottomColour: '#f0a94b' },
+    { position: 1,   topColour: '#86bce0', bottomColour: '#f7e6be' }
+  ];
+
+  function hexToRgbChannels(hexColour) {
+    var colourNumber = parseInt(hexColour.slice(1), 16);
+    return [(colourNumber >> 16) & 255, (colourNumber >> 8) & 255, colourNumber & 255];
+  }
+
+  // Blend two hex colours. blendAmount 0 gives the first colour, 1 gives the second.
+  function blendColours(firstHex, secondHex, blendAmount) {
+    var firstChannels = hexToRgbChannels(firstHex);
+    var secondChannels = hexToRgbChannels(secondHex);
+    var blendedChannels = firstChannels.map(function (firstValue, channelIndex) {
+      return Math.round(firstValue + (secondChannels[channelIndex] - firstValue) * blendAmount);
+    });
+    return 'rgb(' + blendedChannels.join(',') + ')';
+  }
+
+  // sliderProgress runs from 0 (earliest wake time) to 1 (latest wake time).
+  function skyColoursFor(sliderProgress) {
+    var segmentStartIndex = sliderProgress < 0.5 ? 0 : 1;
+    var segmentStart = skyColourStops[segmentStartIndex];
+    var segmentEnd = skyColourStops[segmentStartIndex + 1];
+    var progressInsideSegment = (sliderProgress - segmentStart.position) / (segmentEnd.position - segmentStart.position);
+    return {
+      top: blendColours(segmentStart.topColour, segmentEnd.topColour, progressInsideSegment),
+      bottom: blendColours(segmentStart.bottomColour, segmentEnd.bottomColour, progressInsideSegment)
+    };
+  }
+
+  // Fixed star positions (percent from left, percent from top) so the sky looks the same every time.
+  var starPositions = [[8,10],[18,26],[27,8],[36,32],[44,14],[53,6],[61,22],[72,12],[80,30],[90,9],[14,44],[33,52],[58,40],[84,48],[93,28],[6,32]];
+  var starElements = starPositions.map(function (starPosition) {
+    var starElement = document.createElement('span');
+    starElement.className = 'star';
+    starElement.style.left = starPosition[0] + '%';
+    starElement.style.top = starPosition[1] + '%';
+    skyElement.insertBefore(starElement, skyElement.firstChild);
+    return starElement;
+  });
+
+  // Worked example: 375 -> "6:15 AM"
+  function formatMinutesAsClockTime(minutesAfterMidnight) {
+    var hours = Math.floor(minutesAfterMidnight / 60);
+    var minutes = minutesAfterMidnight % 60;
+    var amOrPm = hours >= 12 ? 'PM' : 'AM';
+    var hourOnClock = hours % 12 === 0 ? 12 : hours % 12;
+    return hourOnClock + ':' + (minutes < 10 ? '0' : '') + minutes + ' ' + amOrPm;
+  }
+
+  function updateScene() {
+    var wakeMinutes = parseInt(wakeSlider.value, 10);
+    var sliderProgress = (wakeMinutes - EARLIEST_WAKE_MINUTES) / (LATEST_WAKE_MINUTES - EARLIEST_WAKE_MINUTES);
+
+    var skyColours = skyColoursFor(sliderProgress);
+    skyElement.style.background = 'linear-gradient(' + skyColours.top + ',' + skyColours.bottom + ')';
+    sunElement.style.bottom = (-10 + sliderProgress * 62) + '%';
+
+    // stars fade out as the morning gets brighter
+    var starOpacity = Math.max(0, 1 - sliderProgress * 2.2);
+    starElements.forEach(function (starElement) { starElement.style.opacity = starOpacity; });
+
+    // Worked example: wake at 6:15 AM (375) -> arrives by 6:00 AM (375 - 15 = 360)
+    var arrivalMinutes = wakeMinutes - ARRIVE_BEFORE_WAKE_MINUTES;
+    readoutElement.innerHTML =
+      'You wake up at <strong>' + formatMinutesAsClockTime(wakeMinutes) + '</strong>. ' +
+      'Your bottle arrives by <strong>' + formatMinutesAsClockTime(arrivalMinutes) + '</strong>, chilled, in a cold bag at your door.';
+  }
+  wakeSlider.addEventListener('input', updateScene);
+  updateScene();
+
+  // ---------- demo order form ----------
+  var orderForm = document.getElementById('orderForm');
+  var confirmBox = document.getElementById('confirm');
+  orderForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var customerName = document.getElementById('name').value.trim();
+    var deliveryPlace = document.getElementById('place').value.toLowerCase();
+    var chosenFlavor = document.getElementById('flavor').value;
+    var wakeMinutes = parseInt(wakeSlider.value, 10);
+
+    if (!customerName) {
+      confirmBox.textContent = 'Add your name so we know who the bottle is for.';
+      confirmBox.classList.add('show');
+      document.getElementById('name').focus();
+      return;
+    }
+    confirmBox.textContent =
+      'Ordered, ' + customerName + '. One ' + chosenFlavor + ' bottle will arrive at your ' + deliveryPlace +
+      ' by ' + formatMinutesAsClockTime(wakeMinutes - ARRIVE_BEFORE_WAKE_MINUTES) +
+      '. This is a class demo, so nothing was sent.';
+    confirmBox.classList.add('show');
+  });
+</script>
+</body>
+</html>
+
