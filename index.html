@@ -1,5 +1,6 @@
 
 
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -356,7 +357,128 @@
     .plan-table thead th:nth-child(2) { width: 19%; }
     .plan-table thead th:nth-child(3) { width: 14%; }
     .plan-table thead th:nth-child(4) { width: 43%; }
+    .budget-table thead th:nth-child(1) { width: 22%; }
+    .budget-table thead th:nth-child(2) { width: 36%; }
+    .budget-table thead th:nth-child(3) { width: 14%; }
+    .budget-table thead th:nth-child(4) { width: 28%; }
   }
+
+  /* ---------- distribution, promotion, SWOT, action plan, budget, results, potential ---------- */
+  .dist, .promo, .swot, .action, .budget, .results, .potential { padding: 90px 0; }
+  .dist, .budget { background: var(--coconut); }
+  .promo, .results { background: #fff; }
+  .swot { background: var(--coconut-deep); }
+  .action, .potential { background: var(--palm-deep); color: var(--coconut); }
+  .dist h2, .promo h2, .swot h2, .action h2, .budget h2, .results h2, .potential h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 16em; }
+  .dist h2, .promo h2, .swot h2, .budget h2, .results h2 { color: var(--coffee); }
+  .action .section-sub, .potential .section-sub { color: #bcd3c7; }
+  .est-note { margin-top: 22px; font-size: 0.92rem; color: var(--muted); }
+
+  /* distribution: two routes, drawn as chains */
+  .route-grid { margin-top: 42px; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 24px; }
+  .route-card { background: #fff; border-radius: 22px; padding: 30px; }
+  .route-card .for { font-weight: 600; font-size: 0.95rem; color: var(--muted); }
+  .route-card h3 { margin-top: 6px; font-size: 1.6rem; color: var(--coffee); }
+  .route-card .what { margin-top: 12px; color: var(--muted); }
+  .route-card .facts { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+  .route-card .facts li { padding-left: 16px; border-left: 4px solid var(--palm); }
+  .route-card .facts b { display: block; font-family: var(--display); font-size: 1.1rem; color: var(--coffee); }
+  .route-card .facts span { color: var(--muted); }
+  .route-card.direct { background: var(--palm-deep); color: var(--coconut); }
+  .route-card.direct .for { color: #bcd3c7; }
+  .route-card.direct h3 { color: var(--amber); }
+  .route-card.direct .what, .route-card.direct .facts span { color: #d5e3da; }
+  .route-card.direct .facts li { border-color: var(--amber); }
+  .route-card.direct .facts b { color: var(--coconut); }
+
+  .chain { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; }
+  .chain li { position: relative; padding: 9px 16px; border-radius: 999px; font-family: var(--display); font-weight: 700; font-size: 0.95rem; background: var(--coconut-deep); color: var(--coffee); }
+  .chain li + li { margin-left: 34px; }
+  .chain li + li::before { content: ""; position: absolute; left: -30px; top: 50%; width: 22px; height: 2px; background: currentColor; opacity: 0.45; transform: translateY(-50%); }
+  .chain li + li::after { content: ""; position: absolute; left: -13px; top: 50%; width: 8px; height: 8px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; opacity: 0.45; transform: translateY(-50%) rotate(45deg); }
+  .route-card.direct .chain li { background: rgba(244, 246, 240, 0.14); color: var(--coconut); }
+  .route-card .chain li.end { background: var(--amber); color: #2a1a12; }
+
+  /* promotion */
+  .promo-grid { margin-top: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .promo-card { background: var(--coconut); border-radius: 22px; padding: 30px; }
+  .promo-card h3 { font-size: 1.5rem; color: var(--coffee); }
+  .promo-card .what { margin-top: 10px; color: var(--muted); }
+  .promo-card ul { margin: 18px 0 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted); }
+  .promo-card li::marker { color: var(--palm); }
+  .offer { margin-top: 24px; display: grid; grid-template-columns: 210px 1fr; background: var(--amber); color: #2a1a12; border-radius: 22px; overflow: hidden; }
+  .offer-price { padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 3px dashed rgba(42, 26, 18, 0.4); }
+  .offer-price s { font-weight: 600; opacity: 0.7; }
+  .offer-price b { font-family: var(--display); font-weight: 800; font-size: 3.2rem; line-height: 1; letter-spacing: -0.03em; }
+  .offer-price span { font-size: 0.95rem; }
+  .offer-text { padding: 26px 30px; }
+  .offer-text h3 { font-size: 1.5rem; }
+  .offer-text p { margin-top: 8px; max-width: 36em; }
+  .offer-text .small { margin-top: 10px; font-size: 0.9rem; opacity: 0.85; }
+
+  /* SWOT */
+  .swot-grid { margin-top: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .swot-card { background: #fff; border-radius: 22px; padding: 30px; border-top: 8px solid; }
+  .swot-card h3 { font-size: 1.5rem; color: var(--coffee); }
+  .swot-card .about { margin-top: 4px; font-size: 0.95rem; color: var(--muted); }
+  .swot-card ul { margin: 18px 0 0; padding-left: 20px; display: grid; gap: 10px; }
+  .swot-card li { color: var(--ink); }
+  .swot-card li b { font-family: var(--display); color: var(--coffee); }
+  .swot-card.strengths { border-color: var(--palm); }
+  .swot-card.weaknesses { border-color: var(--husk); }
+  .swot-card.opportunities { border-color: var(--amber); }
+  .swot-card.threats { border-color: var(--coffee); }
+  .swot-card.strengths li::marker { color: var(--palm); }
+  .swot-card.weaknesses li::marker { color: var(--husk); }
+  .swot-card.opportunities li::marker { color: var(--amber-deep); }
+  .swot-card.threats li::marker { color: var(--coffee); }
+
+  /* action plan with rough timeline */
+  .gantt { list-style: none; margin: 42px 0 0; padding: 0; }
+  .gantt-head, .gantt-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .gantt-head { padding-bottom: 12px; border-bottom: 3px solid var(--amber); font-family: var(--display); font-weight: 700; font-size: 1.05rem; }
+  .gantt-weeks, .gantt-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .gantt-weeks span { text-align: center; font-size: 0.95rem; }
+  .gantt-row { padding: 22px 0; border-bottom: 1px solid rgba(244, 246, 240, 0.16); }
+  .gantt-when { display: block; font-family: var(--display); font-weight: 700; font-size: 0.95rem; color: var(--amber); margin-bottom: 4px; }
+  .gantt-row h3 { font-size: 1.25rem; }
+  .gantt-row p { margin-top: 4px; color: #bcd3c7; }
+  .gantt-bar { grid-column: var(--start) / span var(--span); height: 22px; border-radius: 999px; background: var(--amber); }
+  .gantt-bar.launch { background: var(--coconut); }
+  .action .est-note { color: #bcd3c7; }
+
+  /* budget */
+  .budget-table tbody td.amount { font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--coffee); }
+  .budget-table .share { display: flex; align-items: center; gap: 12px; }
+  .budget-table .share-bar { flex: 1; height: 12px; border-radius: 999px; background: var(--coconut-deep); overflow: hidden; }
+  .budget-table .share-bar i { display: block; height: 100%; border-radius: 999px; background: var(--palm); }
+  .budget-table .share-pct { min-width: 3em; font-weight: 600; color: var(--muted); }
+  .budget-table tr.total th, .budget-table tr.total td { border-top: 3px solid var(--amber); border-bottom: 0; font-family: var(--display); font-weight: 800; font-size: 1.3rem; color: var(--coffee); }
+  .budget-note { margin-top: 28px; padding-left: 16px; border-left: 4px solid var(--amber); max-width: 40em; color: var(--muted); }
+
+  /* expected results */
+  .result-grid { margin-top: 42px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .result-card { background: var(--coconut); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; }
+  .result-card .label { font-weight: 600; color: var(--muted); }
+  .result-card .figure { margin-top: 10px; font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1; letter-spacing: -0.03em; color: var(--coffee); }
+  .result-card .period { margin-top: 6px; font-weight: 600; color: var(--palm); }
+  .result-card .detail { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--coconut-deep); font-size: 0.95rem; color: var(--muted); }
+  .result-card.revenue { background: var(--palm-deep); color: var(--coconut); }
+  .result-card.revenue .label, .result-card.revenue .detail { color: #bcd3c7; }
+  .result-card.revenue .figure { color: var(--amber); }
+  .result-card.revenue .period { color: #d5e3da; }
+  .result-card.revenue .detail { border-color: rgba(244, 246, 240, 0.16); }
+
+  /* market potential: three questions, three answers */
+  .qa { margin-top: 42px; }
+  .qa-row { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; padding: 32px 0; border-top: 1px solid rgba(244, 246, 240, 0.16); }
+  .qa-row:last-child { border-bottom: 1px solid rgba(244, 246, 240, 0.16); }
+  .qa-row h3 { font-size: 1.6rem; color: var(--amber); }
+  .qa-row p { color: #d5e3da; }
+  .qa-row p + p { margin-top: 12px; }
+  .qa-row ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+  .qa-row li { padding-left: 16px; border-left: 4px solid var(--amber); color: #d5e3da; }
+  .qa-row li b { display: block; font-family: var(--display); font-size: 1.1rem; color: var(--coconut); }
 
   /* ---------- responsive ---------- */
   @media (max-width: 900px) {
@@ -387,6 +509,19 @@
     .data-table tbody td::before { content: attr(data-label); display: block; font-weight: 600; font-size: 0.92rem; color: var(--coffee); }
     .objectives .data-table tbody tr { border-bottom-color: rgba(244, 246, 240, 0.16); }
     .objectives .data-table tbody td::before { color: var(--amber); }
+
+    /* new sections */
+    .dist, .promo, .swot, .action, .budget, .results, .potential { padding: 70px 0; }
+    .route-grid, .promo-grid, .swot-grid, .result-grid { grid-template-columns: 1fr; }
+    .route-card, .promo-card, .swot-card, .result-card { padding: 24px; }
+    .offer { grid-template-columns: 1fr; }
+    .offer-price { flex-direction: row; gap: 12px; border-right: 0; border-bottom: 3px dashed rgba(42, 26, 18, 0.4); }
+    .offer-text { padding: 24px; }
+    .gantt-head, .gantt-track { display: none; }
+    .gantt-row { grid-template-columns: 1fr; gap: 0; }
+    .budget-table tr.total { border-top: 3px solid var(--amber); }
+    .budget-table tr.total th, .budget-table tr.total td { border-top: 0; }
+    .qa-row { grid-template-columns: 1fr; gap: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -512,9 +647,9 @@
               <span>Photo: fresh coconut</span>
               <small>images/coconut.jpg</small>
             </div>
-            <img src="images/coconut.jpg" alt="Fresh coconut" onerror="this.remove()">
+            <img src="src/assets/beach.jpg" alt="Fresh coconut" onerror="this.remove()">
           </div>
-          <figcaption>Fresh coconut</figcaption>
+          <figcaption>At The Beach </figcaption>
         </figure>
 
         <figure class="slot">
@@ -524,9 +659,9 @@
               <span>Photo: coffee beans</span>
               <small>images/beans.jpg</small>
             </div>
-            <img src="images/beans.jpg" alt="Coffee beans" onerror="this.remove()">
+            <img src="src/assets/tuktuk.jpg" alt="Coffee beans" onerror="this.remove()">
           </div>
-          <figcaption>Philippine-grown coffee</figcaption>
+          <figcaption> delivery </figcaption>
         </figure>
 
         <figure class="slot">
@@ -912,6 +1047,365 @@
       </table>
     </div>
   </section>
+
+  <!-- DISTRIBUTION STRATEGY -->
+  <section class="dist" id="distribution">
+    <div class="wrap">
+      <h2>How Coco Brew reaches customers</h2>
+      <p class="section-sub">Two groups, two routes. We sell straight to everyday people and deliver to them ourselves. For tourists, we work with local shops that already sell to them.</p>
+
+      <div class="route-grid">
+        <article class="route-card">
+          <p class="for">For tourists</p>
+          <h3>Partner shops near the beaches</h3>
+          <p class="what">We team up with local shops that already sell to tourists, like the ones near the beaches. They sell Coco Brew, and tourists pick it up where they're already shopping.</p>
+
+          <ol class="chain" aria-label="Route for tourists: Coco Brew, partner shop, tourist">
+            <li>Coco Brew</li>
+            <li>Partner shop</li>
+            <li class="end">Tourist</li>
+          </ol>
+
+          <ul class="facts">
+            <li><b>Why shops</b><span>Tourists don't know us yet, and a familiar shop near the beach is the easiest place for them to find a bottle.</span></li>
+            <li><b>What the shop gets</b><span>A new drink to sell and a small share of each bottle. The terms are agreed with each shop.</span></li>
+          </ul>
+        </article>
+
+        <article class="route-card direct">
+          <p class="for">For everyday people in Brooke's Point</p>
+          <h3>Direct selling and direct delivery</h3>
+          <p class="what">We sell straight to our main customers and deliver to their door ourselves. There is no middleman between us and the person drinking the coffee.</p>
+
+          <ol class="chain" aria-label="Route for everyday people: Coco Brew, our rider, customer's door">
+            <li>Coco Brew</li>
+            <li>Our rider</li>
+            <li class="end">Customer's door</li>
+          </ol>
+
+          <ul class="facts">
+            <li><b>Why direct</b><span>Delivery is what makes us different, so we keep it in our own hands and control when the bottle arrives.</span></li>
+            <li><b>How people order</b><span>Through our order form and social media, with the bottle delivered before they wake up.</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMOTIONAL STRATEGY -->
+  <section class="promo" id="promotion">
+    <div class="wrap">
+      <h2>How we get the word out</h2>
+      <p class="section-sub">Coco Brew is new, so people need to see it before they can order it. We use social media, ads and posters, then give new subscribers a reason to start right away.</p>
+
+      <div class="promo-grid">
+        <article class="promo-card">
+          <h3>Social media marketing</h3>
+          <p class="what">Social media is where people in Brooke's Point look for food and drinks, so it's our main channel.</p>
+          <ul>
+            <li>Post photos and short videos of the bottle, the ingredients and the morning delivery.</li>
+            <li>Show real customers receiving their first bottle.</li>
+            <li>Take orders and answer questions through messages.</li>
+          </ul>
+        </article>
+
+        <article class="promo-card">
+          <h3>Ads and posters</h3>
+          <p class="what">We pay for a small number of ads and put posters where our customers already are.</p>
+          <ul>
+            <li>Social media ads shown to people in and around Brooke's Point.</li>
+            <li>Posters in boarding houses, dorms, offices and near the school.</li>
+            <li>Posters at our partner shops so tourists see them too.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="offer">
+        <div class="offer-price">
+          <s>₱65</s>
+          <b>₱40</b>
+          <span>per bottle</span>
+        </div>
+        <div class="offer-text">
+          <h3>First-week subscription bonus</h3>
+          <p>New subscribers get a discount during their first week. It gives people a low-risk reason to try the morning delivery, and a week is long enough to build the habit.</p>
+          <p class="small">The ₱25 discount is a sample figure for the class. The cost is part of our launch budget.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SWOT ANALYSIS -->
+  <section class="swot" id="swot">
+    <div class="wrap">
+      <h2>SWOT analysis</h2>
+      <p class="section-sub">What helps us and what holds us back, inside the business and outside it.</p>
+
+      <div class="swot-grid">
+        <article class="swot-card strengths">
+          <h3>Strengths</h3>
+          <p class="about">Inside our business. These help us.</p>
+          <ul>
+            <li><b>Morning delivery.</b> Our competitors don't come to the customer.</li>
+            <li><b>Coconut milk base.</b> No lactose, but still creamy.</li>
+            <li><b>Local ingredients.</b> Philippine-grown coffee and coconut sugar.</li>
+            <li><b>Low start-up cost.</b> We can begin small and grow.</li>
+          </ul>
+        </article>
+
+        <article class="swot-card weaknesses">
+          <h3>Weaknesses</h3>
+          <p class="about">Inside our business. These hold us back.</p>
+          <ul>
+            <li><b>New brand.</b> Nobody knows Coco Brew yet.</li>
+            <li><b>Small team.</b> We can only deliver within a limited area at first.</li>
+            <li><b>Needs to stay cold.</b> The bottle has a short shelf life and needs cold bags.</li>
+            <li><b>Higher price.</b> At ₱65 we cost more than a store-bought bottle.</li>
+          </ul>
+        </article>
+
+        <article class="swot-card opportunities">
+          <h3>Opportunities</h3>
+          <p class="about">Outside our business. These could help us.</p>
+          <ul>
+            <li><b>Tourists</b> are looking for local products to try.</li>
+            <li><b>Lactose intolerant customers</b> have few good milk-coffee options.</li>
+            <li><b>Social media</b> lets a new brand reach people cheaply.</li>
+            <li><b>Partner shops</b> can open new places to sell without building our own.</li>
+          </ul>
+        </article>
+
+        <article class="swot-card threats">
+          <h3>Threats</h3>
+          <p class="about">Outside our business. These could hurt us.</p>
+          <ul>
+            <li><b>Cheaper coffee.</b> Many customers choose the lowest price.</li>
+            <li><b>Copycats.</b> A café or shop could start delivering too.</li>
+            <li><b>Rising costs.</b> Coffee and coconut prices can go up.</li>
+            <li><b>Weather.</b> Heavy rain can slow or stop morning deliveries.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETING ACTION PLAN -->
+  <section class="action" id="action-plan">
+    <div class="wrap">
+      <h2>Our marketing action plan</h2>
+      <p class="section-sub">Five steps over about five weeks, in order. We prepare the places and people that carry the product first, then tell customers, then launch.</p>
+
+      <ol class="gantt">
+        <li class="gantt-head" aria-hidden="true">
+          <span>Step</span>
+          <div class="gantt-weeks"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span><span>Wk 5</span></div>
+        </li>
+
+        <li class="gantt-row">
+          <div>
+            <span class="gantt-when">Weeks 1 to 2</span>
+            <h3>1. Prepare distribution lines</h3>
+            <p>Find the local shops near the beaches that sell to tourists, talk to them, and agree to stock Coco Brew.</p>
+          </div>
+          <div class="gantt-track" aria-hidden="true"><span class="gantt-bar" style="--start: 1; --span: 2;"></span></div>
+        </li>
+
+        <li class="gantt-row">
+          <div>
+            <span class="gantt-when">Weeks 2 to 3</span>
+            <h3>2. Prepare the delivery system</h3>
+            <p>Set up our riders, cold bags and routes around Brooke's Point, and get the order form ready.</p>
+          </div>
+          <div class="gantt-track" aria-hidden="true"><span class="gantt-bar" style="--start: 2; --span: 2;"></span></div>
+        </li>
+
+        <li class="gantt-row">
+          <div>
+            <span class="gantt-when">Weeks 3 to 4</span>
+            <h3>3. Run ads and promotions</h3>
+            <p>Start the social media posts and ads, put up the posters, and announce the first-week subscription bonus.</p>
+          </div>
+          <div class="gantt-track" aria-hidden="true"><span class="gantt-bar" style="--start: 3; --span: 2;"></span></div>
+        </li>
+
+        <li class="gantt-row">
+          <div>
+            <span class="gantt-when">Weeks 4 to 5</span>
+            <h3>4. Get pre-orders</h3>
+            <p>Let people sign up before launch, so we know how many bottles to make for the first morning.</p>
+          </div>
+          <div class="gantt-track" aria-hidden="true"><span class="gantt-bar" style="--start: 4; --span: 2;"></span></div>
+        </li>
+
+        <li class="gantt-row">
+          <div>
+            <span class="gantt-when">Week 5</span>
+            <h3>5. Launch</h3>
+            <p>The first morning deliveries go out, and the partner shops start selling Coco Brew.</p>
+          </div>
+          <div class="gantt-track" aria-hidden="true"><span class="gantt-bar launch" style="--start: 5; --span: 1;"></span></div>
+        </li>
+      </ol>
+
+      <p class="est-note">The timeline is a rough plan. Weeks can shift depending on how fast we find partner shops.</p>
+    </div>
+  </section>
+
+  <!-- MARKETING BUDGET -->
+  <section class="budget" id="budget">
+    <div class="wrap">
+      <h2>Our marketing budget</h2>
+      <p class="section-sub">What we plan to spend to get Coco Brew launched. These are class estimates.</p>
+
+      <table class="data-table budget-table">
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">What it covers</th>
+            <th scope="col">Amount</th>
+            <th scope="col">Share of budget</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Product development</th>
+            <td data-label="What it covers">Testing the recipe and making sample batches of Original, Cacao and Pandan.</td>
+            <td class="amount" data-label="Amount">₱2,500</td>
+            <td data-label="Share of budget"><div class="share"><div class="share-bar"><i style="width: 25%;"></i></div><span class="share-pct">25%</span></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Packaging and labeling</th>
+            <td data-label="What it covers">Bottles, caps, labels and cold bags for delivery.</td>
+            <td class="amount" data-label="Amount">₱2,000</td>
+            <td data-label="Share of budget"><div class="share"><div class="share-bar"><i style="width: 20%;"></i></div><span class="share-pct">20%</span></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Promotional materials</th>
+            <td data-label="What it covers">Posters, flyers and signs for boarding houses, offices and partner shops.</td>
+            <td class="amount" data-label="Amount">₱1,200</td>
+            <td data-label="Share of budget"><div class="share"><div class="share-bar"><i style="width: 12%;"></i></div><span class="share-pct">12%</span></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Social media advertising</th>
+            <td data-label="What it covers">Paid ads that reach people in Brooke's Point and the tourist areas.</td>
+            <td class="amount" data-label="Amount">₱2,000</td>
+            <td data-label="Share of budget"><div class="share"><div class="share-bar"><i style="width: 20%;"></i></div><span class="share-pct">20%</span></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Product launch activities</th>
+            <td data-label="What it covers">Free tastings and the first-week subscription discount.</td>
+            <td class="amount" data-label="Amount">₱1,500</td>
+            <td data-label="Share of budget"><div class="share"><div class="share-bar"><i style="width: 15%;"></i></div><span class="share-pct">15%</span></div></td>
+          </tr>
+          <tr>
+            <th scope="row">Other expenses</th>
+            <td data-label="What it covers">Transport, small permits and anything unexpected.</td>
+            <td class="amount" data-label="Amount">₱800</td>
+            <td data-label="Share of budget"><div class="share"><div class="share-bar"><i style="width: 8%;"></i></div><span class="share-pct">8%</span></div></td>
+          </tr>
+          <tr class="total">
+            <th scope="row">Total marketing budget</th>
+            <td data-label="What it covers">All six items together.</td>
+            <td data-label="Amount">₱10,000</td>
+            <td data-label="Share of budget">100%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="budget-note">At ₱23 profit per pack, selling 200 packs a month earns about ₱4,600 a month. If sales hold, the ₱10,000 budget is paid back by the third month.</p>
+    </div>
+  </section>
+
+  <!-- EXPECTED MARKETING RESULTS -->
+  <section class="results" id="results">
+    <div class="wrap">
+      <h2>What we expect to happen</h2>
+      <p class="section-sub">Our targets for the first two months, matched to the marketing objectives above.</p>
+
+      <div class="result-grid">
+        <article class="result-card">
+          <p class="label">Packs sold</p>
+          <p class="figure">200</p>
+          <p class="period">First month</p>
+          <p class="detail">About 7 packs a day.</p>
+        </article>
+
+        <article class="result-card">
+          <p class="label">Customers reached</p>
+          <p class="figure">100+</p>
+          <p class="period">First month</p>
+          <p class="detail">We expect about 40 of them to become regular buyers.</p>
+        </article>
+
+        <article class="result-card">
+          <p class="label">Social media followers</p>
+          <p class="figure">300</p>
+          <p class="period">First two months</p>
+          <p class="detail">Followers keep Coco Brew in sight and bring in repeat orders.</p>
+        </article>
+
+        <article class="result-card">
+          <p class="label">Customer feedback</p>
+          <p class="figure">4 out of 5</p>
+          <p class="period">Average rating</p>
+          <p class="detail">From at least 30 reviews, with about 8 in 10 customers saying they'd order again.</p>
+        </article>
+
+        <article class="result-card">
+          <p class="label">Total impressions</p>
+          <p class="figure">20,000</p>
+          <p class="period">First two months</p>
+          <p class="detail">The number of times our ads and posts are shown on social media.</p>
+        </article>
+
+        <article class="result-card revenue">
+          <p class="label">Revenue</p>
+          <p class="figure">₱13,000</p>
+          <p class="period">First month</p>
+          <p class="detail">200 packs at ₱65, which leaves about ₱4,600 in profit.</p>
+        </article>
+      </div>
+
+      <p class="est-note">These are targets, not promises. We'll compare them with the real numbers after launch.</p>
+    </div>
+  </section>
+
+  <!-- MARKET POTENTIAL -->
+  <section class="potential" id="potential">
+    <div class="wrap">
+      <h2>Why we believe Coco Brew has market potential</h2>
+      <p class="section-sub">Three questions, answered in our own words.</p>
+
+      <div class="qa">
+        <div class="qa-row">
+          <h3>Why do we think customers will buy Coco Brew?</h3>
+          <div>
+            <p>Because it solves two real problems. Many people want a good coffee in the morning but don't want to make it or go out for it, and Coco Brew shows up at their door. Others can't drink milk coffee because of lactose, and ours is creamy without it.</p>
+            <p>It's also local, it tastes good, and ₱65 is a price most people can afford for a daily treat.</p>
+          </div>
+        </div>
+
+        <div class="qa-row">
+          <h3>What is the most important strategy for our product?</h3>
+          <div>
+            <p>Our delivery system. Coffee is easy to copy, but being at the customer's door every morning, on time, is hard to match. Our distribution, our promotions and our subscription offer all build on it.</p>
+            <p>If we get delivery right, customers stop thinking of Coco Brew as a coffee they buy and start thinking of it as part of their morning.</p>
+          </div>
+        </div>
+
+        <div class="qa-row">
+          <h3>What would we do to make sure of long-term success?</h3>
+          <ul>
+            <li><b>Never miss a morning</b>Reliable, on-time delivery is the reason customers stay.</li>
+            <li><b>Keep customers coming back</b>Push subscriptions so one customer orders again and again.</li>
+            <li><b>Listen and improve</b>Ask for feedback and adjust the recipe and flavors, like Cacao and Pandan, based on what people say.</li>
+            <li><b>Grow step by step</b>Add more partner shops and delivery areas only when we can still keep our quality and timing.</li>
+            <li><b>Protect the margin</b>Keep an eye on coffee and coconut prices so we can stay profitable at a fair price.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -1035,5 +1529,4 @@
 </script>
 </body>
 </html>
-
 
