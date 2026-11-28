@@ -1,4 +1,5 @@
 
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -278,6 +279,85 @@
   footer { padding: 30px 0 42px; color: var(--muted); font-size: 0.92rem; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
+  /* ---------- target market, needs, competitors, objectives ---------- */
+  .market, .needs, .rivals, .objectives { padding: 90px 0; }
+  .market, .rivals { background: #fff; }
+  .needs { background: var(--coconut); }
+  .objectives { background: var(--palm-deep); color: var(--coconut); }
+  .market h2, .needs h2, .rivals h2, .objectives h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 16em; }
+  .market h2, .needs h2, .rivals h2 { color: var(--coffee); }
+  .section-sub { margin-top: 14px; max-width: 36em; color: var(--muted); }
+  .objectives .section-sub { color: #bcd3c7; }
+
+  /* primary and secondary cards */
+  .targets { margin-top: 42px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; }
+  .target-card { border-radius: 22px; padding: 30px; }
+  .target-card h3 { font-size: 1.4rem; }
+  .target-card .group-name { margin-top: 14px; font-family: var(--display); font-weight: 800; font-size: 1.9rem; line-height: 1.12; letter-spacing: -0.02em; }
+  .target-card .who { margin-top: 12px; }
+  .target-card .why { margin-top: 18px; padding-top: 16px; border-top: 1px solid; font-size: 0.95rem; }
+  .target-card.primary { background: var(--palm-deep); color: var(--coconut); }
+  .target-card.primary .group-name { color: var(--amber); }
+  .target-card.primary .who { color: #d5e3da; }
+  .target-card.primary .why { color: #bcd3c7; border-color: rgba(244, 246, 240, 0.16); }
+  .target-card.secondary { background: var(--coconut-deep); }
+  .target-card.secondary .group-name { color: var(--coffee); }
+  .target-card.secondary .who, .target-card.secondary .why { color: var(--muted); }
+  .target-card.secondary .why { border-color: rgba(29, 26, 23, 0.14); }
+
+  /* tables (segments and objectives) */
+  .table-title { margin-top: 64px; font-size: 1.4rem; color: var(--coffee); }
+  .data-table { width: 100%; border-collapse: collapse; margin-top: 42px; text-align: left; }
+  .table-title + .data-table { margin-top: 20px; }
+  .data-table thead th { padding: 0 20px 12px 0; border-bottom: 3px solid var(--amber); font-family: var(--display); font-size: 1.05rem; vertical-align: bottom; }
+  .data-table tbody th, .data-table tbody td { padding: 22px 20px 22px 0; vertical-align: top; border-bottom: 1px solid var(--coconut-deep); font-weight: 400; }
+  .data-table tbody th { font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--coffee); }
+  .objectives .data-table tbody th, .objectives .data-table tbody td { border-bottom-color: rgba(244, 246, 240, 0.16); }
+  .objectives .data-table tbody th { color: var(--coconut); }
+  .objectives .data-table tbody td { color: #d5e3da; }
+  .objectives .data-table tbody td.goal { color: var(--amber); font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+  .objectives .data-table tbody td.goal span { display: block; margin-top: 2px; font-family: var(--body); font-weight: 400; font-size: 0.95rem; color: #bcd3c7; }
+
+  /* needs and wants */
+  .need-grid { margin-top: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .need-card { background: #fff; border-radius: 22px; padding: 30px; }
+  .need-card .kind { display: inline-block; padding: 4px 14px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; }
+  .need-card .kind.want { background: var(--amber); color: #2a1a12; }
+  .need-card .kind.need { background: var(--palm); color: #fff; }
+  .need-card h3 { margin-top: 16px; font-size: 1.5rem; color: var(--coffee); }
+  .need-card .detail { margin-top: 10px; color: var(--muted); }
+  .need-card .answer { margin-top: 22px; padding-left: 16px; border-left: 4px solid var(--palm); }
+  .need-card .answer b { display: block; font-family: var(--display); font-size: 1.1rem; color: var(--coffee); }
+  .need-card .answer span { color: var(--muted); }
+
+  /* competitors */
+  .rival-grid { margin-top: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .rival-card { background: var(--coconut); border-radius: 22px; padding: 30px; }
+  .rival-card h3 { font-size: 1.5rem; color: var(--coffee); }
+  .rival-card .what { margin-top: 6px; color: var(--muted); }
+  .rival-card .price-line { margin-top: 10px; font-weight: 600; color: var(--coffee); }
+  .rival-card h4 { margin: 22px 0 8px; font-family: var(--display); font-size: 1.1rem; color: var(--coffee); }
+  .rival-card ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .rival-card .strengths li::marker { color: var(--palm); }
+  .rival-card .weaknesses li::marker { color: var(--husk); }
+  .edge { margin-top: 24px; background: var(--palm-deep); color: var(--coconut); border-radius: 22px; padding: 30px; }
+  .edge h3 { font-size: 1.5rem; }
+  .edge .lead { margin-top: 6px; color: #bcd3c7; }
+  .edge .edge-points { margin: 26px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .edge .edge-points li { padding-left: 16px; border-left: 4px solid var(--amber); }
+  .edge .edge-points b { display: block; font-family: var(--display); font-size: 1.15rem; }
+  .edge .edge-points span { color: #d5e3da; }
+  .rivals .caveat { margin-top: 22px; font-size: 0.92rem; color: var(--muted); }
+
+  @media (min-width: 901px) {
+    .audience-table thead th:nth-child(1) { width: 17%; }
+    .audience-table thead th:nth-child(2), .audience-table thead th:nth-child(3) { width: 41.5%; }
+    .plan-table thead th:nth-child(1) { width: 24%; }
+    .plan-table thead th:nth-child(2) { width: 19%; }
+    .plan-table thead th:nth-child(3) { width: 14%; }
+    .plan-table thead th:nth-child(4) { width: 43%; }
+  }
+
   /* ---------- responsive ---------- */
   @media (max-width: 900px) {
     .hero .wrap, .milk .wrap, .delivery .layout { grid-template-columns: 1fr; gap: 40px; }
@@ -295,6 +375,18 @@
     .timeline li { grid-template-columns: 1fr; gap: 2px; padding-left: 34px; }
     .timeline li::before { left: 1px; top: 22px; }
     .timeline .when { text-align: left; }
+
+    .market, .needs, .rivals, .objectives { padding: 70px 0; }
+    .targets, .need-grid, .rival-grid, .edge .edge-points { grid-template-columns: 1fr; }
+    .target-card, .need-card, .rival-card, .edge { padding: 24px; }
+    /* tables stack into labelled blocks on small screens */
+    .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+    .data-table, .data-table tbody, .data-table tr, .data-table tbody th, .data-table tbody td { display: block; }
+    .data-table tbody tr { padding: 22px 0; border-bottom: 1px solid var(--coconut-deep); }
+    .data-table tbody th, .data-table tbody td { padding: 0 0 12px; border-bottom: 0; }
+    .data-table tbody td::before { content: attr(data-label); display: block; font-weight: 600; font-size: 0.92rem; color: var(--coffee); }
+    .objectives .data-table tbody tr { border-bottom-color: rgba(244, 246, 240, 0.16); }
+    .objectives .data-table tbody td::before { color: var(--amber); }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -629,6 +721,197 @@
       </div>
     </div>
   </section>
+
+  <!-- TARGET MARKET -->
+  <section class="market" id="market">
+    <div class="wrap">
+      <h2>Who Coco Brew is for</h2>
+      <p class="section-sub">We deliver to two groups. Everyday people in Brooke's Point are our main customers. Tourists are the second group we want to reach.</p>
+
+      <div class="targets">
+        <article class="target-card primary">
+          <h3>Primary target market</h3>
+          <p class="group-name">Everyday people in Brooke's Point</p>
+          <p class="who">People who want a good-enough coffee every morning but are too lazy to make one or go out and buy one, and who have the money to pay for it. We deliver it to them.</p>
+          <p class="why">Why them: they drink coffee every day, so one customer can order again and again.</p>
+        </article>
+
+        <article class="target-card secondary">
+          <h3>Secondary target market</h3>
+          <p class="group-name">Tourists</p>
+          <p class="who">Visitors staying in and around the tourist areas. They want a local drink in the morning without having to look for a café in a place they don't know.</p>
+          <p class="why">Why them: they're on holiday, so they're more willing to try something new.</p>
+        </article>
+      </div>
+
+      <h3 class="table-title">Market segments</h3>
+      <table class="data-table audience-table">
+        <thead>
+          <tr>
+            <th scope="col">Segment</th>
+            <th scope="col">Primary: everyday people</th>
+            <th scope="col">Secondary: tourists</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Geographic</th>
+            <td data-label="Primary: everyday people">Brooke's Point, within our delivery range. We deliver to homes, dorms, boarding houses and offices.</td>
+            <td data-label="Secondary: tourists">The tourist areas around Brooke's Point, such as hotels, resorts and homestays.</td>
+          </tr>
+          <tr>
+            <th scope="row">Demographic</th>
+            <td data-label="Primary: everyday people">Ages 18 to 45. Students with an allowance, working adults, office workers and young families. They have a steady income or allowance for a ₱65 bottle.</td>
+            <td data-label="Secondary: tourists">Ages 20 to 50. Local and foreign visitors travelling alone, as couples, or in groups of friends and family.</td>
+          </tr>
+          <tr>
+            <th scope="row">Psychographic</th>
+            <td data-label="Primary: everyday people">They value comfort and convenience. They'd rather stay in than queue, and they like a small daily treat that feels a bit premium.</td>
+            <td data-label="Secondary: tourists">Curious and relaxed. They like to try local products and want a taste of the place they're visiting.</td>
+          </tr>
+          <tr>
+            <th scope="row">Behavioral</th>
+            <td data-label="Primary: everyday people">Drink coffee every morning and buy bottled or café coffee now. Once a routine is set, they're likely to order daily or weekly.</td>
+            <td data-label="Secondary: tourists">Short stays, so they order a few bottles over a few days instead of a long subscription. They order when they arrive and want to try something local.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CUSTOMER NEEDS AND WANTS -->
+  <section class="needs" id="needs">
+    <div class="wrap">
+      <h2>What our customers need and want</h2>
+      <p class="section-sub">A want is something people would like to have. A need is something they can't do without. Coco Brew answers one of each.</p>
+
+      <div class="need-grid">
+        <article class="need-card">
+          <span class="kind want">Want</span>
+          <h3>Coffee they don't have to fetch</h3>
+          <p class="detail">Many people want a good coffee at the start of the day but are too lazy to make one, or to go outside and buy one. They want it to just be there.</p>
+          <div class="answer">
+            <b>How Coco Brew answers it</b>
+            <span>A chilled bottle arrives at the door before they wake up. No kettle, no queue, no trip to the store.</span>
+          </div>
+        </article>
+
+        <article class="need-card">
+          <span class="kind need">Need</span>
+          <h3>Coffee without lactose</h3>
+          <p class="detail">Lactose intolerant people can't digest the sugar in cow's milk, so most milk coffee drinks are off the table for them. They need an option that is safe to drink.</p>
+          <div class="answer">
+            <b>How Coco Brew answers it</b>
+            <span>We use coconut milk instead of cow's milk, so there's no lactose in the bottle. It still has the creamy body of a milk coffee.</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETITOR ANALYSIS -->
+  <section class="rivals" id="competitors">
+    <div class="wrap">
+      <h2>Who we compete with</h2>
+      <p class="section-sub">Two competitors our customers might choose instead of us. Both are made up for this project, and their prices are sample figures.</p>
+
+      <div class="rival-grid">
+        <article class="rival-card">
+          <h3>Kape Kanto</h3>
+          <p class="what">A café on the main road that makes coffee to order.</p>
+          <p class="price-line">About ₱110 for an iced latte</p>
+          <h4>Product strengths</h4>
+          <ul class="strengths">
+            <li>Made fresh when you order.</li>
+            <li>A place to sit and meet friends.</li>
+            <li>A wide menu with hot drinks and pastries.</li>
+          </ul>
+          <h4>Product weaknesses</h4>
+          <ul class="weaknesses">
+            <li>You have to go there and wait in line.</li>
+            <li>Opens after many people have left for work or class.</li>
+            <li>Lattes use cow's milk, and a dairy-free swap costs extra.</li>
+            <li>The most expensive option of the three.</li>
+          </ul>
+        </article>
+
+        <article class="rival-card">
+          <h3>QuickCup</h3>
+          <p class="what">A bottled iced coffee sold in convenience stores.</p>
+          <p class="price-line">About ₱45 per bottle</p>
+          <h4>Product strengths</h4>
+          <ul class="strengths">
+            <li>The cheapest option.</li>
+            <li>Sold in many stores, so it's easy to grab.</li>
+            <li>Keeps for a long time on the shelf.</li>
+          </ul>
+          <h4>Product weaknesses</h4>
+          <ul class="weaknesses">
+            <li>You still have to go to the store to buy it.</li>
+            <li>Made with milk powder, so it contains lactose.</li>
+            <li>Very sweet, and the coffee isn't locally grown.</li>
+            <li>Tastes the same every day, with no fresh or local feel.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="edge">
+        <h3>Our competitive edge</h3>
+        <p class="lead">Against both competitors, two things set Coco Brew apart.</p>
+        <ul class="edge-points">
+          <li>
+            <b>Our delivery system</b>
+            <span>Neither competitor comes to you. Coco Brew arrives chilled at your door about 15 minutes before you wake up, so you never have to leave home.</span>
+          </li>
+          <li>
+            <b>Our coconut base</b>
+            <span>Coconut milk means no lactose, so people who can't drink milk coffee can finally have a creamy one. It's made with Philippine-grown coffee and coconut sugar.</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="caveat">Competitors and their prices are fictional, made up for this class project.</p>
+    </div>
+  </section>
+
+  <!-- MARKETING OBJECTIVES -->
+  <section class="objectives" id="objectives">
+    <div class="wrap">
+      <h2>Our marketing objectives</h2>
+      <p class="section-sub">Each objective is SMART: specific, measurable, achievable, relevant and time-bound.</p>
+
+      <table class="data-table plan-table">
+        <thead>
+          <tr>
+            <th scope="col">Marketing objective</th>
+            <th scope="col">Target</th>
+            <th scope="col">Time frame</th>
+            <th scope="col">Why this is our objective</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1. Introduce the product to the target market</th>
+            <td class="goal" data-label="Target">Reach 100 potential customers</td>
+            <td data-label="Time frame">First month</td>
+            <td data-label="Why this is our objective">Nobody can order a drink they've never heard of. Coco Brew is new, so the first job is to get in front of everyday people in Brooke's Point and visitors in the tourist areas.</td>
+          </tr>
+          <tr>
+            <th scope="row">2. Generate product sales</th>
+            <td class="goal" data-label="Target">Sell 200 packs</td>
+            <td data-label="Time frame">First month</td>
+            <td data-label="Why this is our objective">Sales show that people will pay ₱65 for the convenience. 200 packs is about 7 a day, which a small team can deliver, and it earns ₱13,000 in sales and ₱4,600 in profit at ₱23 per pack.</td>
+          </tr>
+          <tr>
+            <th scope="row">3. Build brand awareness</th>
+            <td class="goal" data-label="Target">Gain 300 social media followers</td>
+            <td data-label="Time frame">First two months</td>
+            <td data-label="Why this is our objective">People look for food and drinks on social media, and tourists often search before they arrive. Followers keep Coco Brew in sight after the first order and bring in repeat customers.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -752,4 +1035,5 @@
 </script>
 </body>
 </html>
+
 
